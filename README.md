@@ -1,80 +1,102 @@
 # Vibecast: Movie and Game Discovery Platform
 
-[Live Demo](https://vibecast-entertainment.onrender.com//) | [GitHub Repo](https://github.com/azad12614/videcast)
+[Live Demo](https://vibecast-entertainment.onrender.com/) | [GitHub Repo](https://github.com/azad12614/Vibecast)
 
-Vibecast is a modern, single-page application (SPA) designed to help users discover trending movies and popular video games. It leverages powerful external APIs to provide up-to-date content in a fast, responsive interface.
+Vibecast is a single-page application (SPA) for discovering movies and games. It fetches data from TMDB and RAWG and includes a small Color Matching game. The repository also contains a separate Express and MongoDB API in `Server/`.
 
-## 🌟 Features
+## Features
 
-- **Trending Content:** Dynamically fetch and display the latest trending movies and popular games from external APIs.
-- **Intuitive Interface:** A clean, modern user interface built with Tailwind CSS and DaisyUI.
-- **Client-Side Routing:** Fast navigation between different sections (Movies, Games, About) without full page reloads, powered by React Router DOM.
-- **Responsive Design:** Fully optimized layout for seamless viewing across desktop, tablet, and mobile devices.
+- **Movies and Games:** Lists trending movies from TMDB and popular games from RAWG.
+- **Search:** Debounced search on the Movies and Games pages.
+- **Color Matching Game:** A small browser game at `/games/color-matching`.
+- **Client-Side Routing:** Navigation between Home, Movies, Games, and Color Matching with React Router DOM.
+- **Loading and Error States:** Spinner while data loads, plus error messages when a request fails.
+- **Responsive Design:** Layout for desktop, tablet, and mobile screens.
 
-## 🛠️ Technologies Used
+## Tech Stack
 
-Vibecast is built using a modern JavaScript stack.
+The project has two separate npm packages.
 
-| Category               | Technology                  | Description                                                                    |
-| :--------------------- | :-------------------------- | :----------------------------------------------------------------------------- |
-| **Frontend Framework** | React (v18)                 | The core UI library for building the application.                              |
-| **Build Tool**         | Vite                        | Next-generation frontend tooling for fast development and bundling.            |
-| **Styling**            | Tailwind CSS & DaisyUI      | Utility-first CSS framework for rapid styling, enhanced by DaisyUI components. |
-| **Routing**            | React Router DOM            | Handles client-side navigation and routing within the SPA.                     |
-| **API Clients**        | TMDB (Movies), RAWG (Games) | External APIs used to fetch content data.                                      |
+| Part       | Category         | Technology                       | Description                                             |
+| :--------- | :--------------- | :------------------------------- | :------------------------------------------------------ |
+| **Client** | UI               | React 18                         | Core UI library.                                        |
+| **Client** | Build Tool       | Vite 4                           | Development server and production bundler.              |
+| **Client** | Styling          | Tailwind CSS 3 (daisyUI 4)       | Utility-first CSS with daisyUI components.              |
+| **Client** | Routing          | React Router DOM 6               | Client-side routing.                                    |
+| **Client** | Icons and Hooks  | react-icons 4, react-use 17      | Icons and the `useDebounce` hook.                       |
+| **Client** | Data             | TMDB and RAWG APIs               | Fetched with the browser Fetch API.                     |
+| **Server** | Runtime          | Node.js                          | Runs the Express API.                                   |
+| **Server** | API Framework    | Express 4                        | HTTP endpoints for products, team members, and contact messages. |
+| **Server** | Database         | MongoDB (mongodb driver 6)       | Stores products, team members, and inbox messages.      |
+| **Server** | Middleware       | cors, dotenv                     | Cross-origin access and environment variables.          |
 
-## 🚀 Installation & Local Setup
+Note: the Client does not call the Server. The Server exposes its own endpoints and is not required to run the movie and game pages.
 
-Follow these steps to set up the project locally on your machine.
+## Project Structure
 
-### 1. Prerequisites
-
-You must have **Node.js** and **npm** installed.
-
-### 2. Clone the Repository
-
-```bash
-git clone [https://github.com/azad12614/Vibecast.git](https://github.com/azad12614/Vibecast.git)
-cd Vibecast
+```text
+Vibecast/
+  Client/   React + Vite frontend
+  Server/   Express + MongoDB API
 ```
 
-### 3. Install Dependencies
+## Installation and Local Setup
 
-Install all necessary project dependencies:
+Node.js and npm are required for both packages.
+
+### Client
 
 ```bash
+cd Client
 npm install
 ```
 
-### 4. Environment Variables
-
-This project requires API keys for data fetching. Create a file named .env in the root of your project directory and add your API keys:
+Create a `.env` file in `Client/`:
 
 ```bash
 VITE_TMDB_MOVIE_API_KEY="YOUR_TMDB_API_KEY_HERE"
 VITE_RAWG_GAME_API_KEY="YOUR_RAWG_API_KEY_HERE"
 ```
 
-### 5. Run the Development Server
-
-Start the application in development mode:
+Start the development server from `Client/`:
 
 ```bash
 npm run dev
 ```
 
-The application will typically be accessible at http://localhost:5173.
+The app runs at http://localhost:5173.
 
-## 📦 Building for Production
+### Server (Optional)
 
-To create a production-ready static build, run the build command:
+```bash
+cd Server
+npm install
+```
+
+Create a `.env` file in `Server/`:
+
+```bash
+DB_USER="YOUR_MONGODB_USER"
+DB_PASS="YOUR_MONGODB_PASSWORD"
+PORT=3000
+```
+
+Start the server from `Server/`:
+
+```bash
+npm start
+```
+
+The server runs at http://localhost:3000.
+
+## Building for Production
+
+Run the build from `Client/`. The output goes to `Client/dist`.
 
 ```bash
 npm run build
 ```
 
-This command compiles the application and outputs the optimized static files into the dist directory.
-
-## 🤝 Contribution
+## Contribution
 
 Abdullah Al Azad
